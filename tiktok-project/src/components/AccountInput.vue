@@ -1,7 +1,6 @@
 <template>
-  <div class="">
-    <div class="mx-3">
-        <img src="../img/" alt="">
+    <div class="mx-3 form-group">
+     
       <label for="account-id" class="form-label text-muted fw-semibold small">{{
         label
       }}</label>
@@ -16,7 +15,6 @@
         />
       </div>
     </div>
-  </div>
 </template>
 
 <script setup>
@@ -70,19 +68,17 @@ const pasteFromClipboard = async () => {
 /* Custom Bootstrap form enhancements */
 
 .form-control {
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.95rem;
   border-radius: 0.5rem;
   transition: all 0.3s ease;
-     background-color: rgba(254, 44, 85, 0.07);
+  background-color: rgba(254, 44, 85, 0.07);
 
   color: #333333;
 }
 .form-control:focus {
   background-color: rgba(249, 68, 104, 0.07) !important;
-
 }
-
 
 .invalid-feedback {
   font-size: 0.75rem;
@@ -96,6 +92,7 @@ const pasteFromClipboard = async () => {
 
 /* Responsive adjustments */
 @media (max-width: 575.98px) {
+    
   .form-control {
     font-size: 0.9rem;
   }
@@ -112,13 +109,17 @@ const pasteFromClipboard = async () => {
 }
 
 @media (min-width: 1200px) {
+    .form-group {
+        margin-right: 62px !important;
+        margin-left: 62px !important;
+    }
   .form-control {
-    padding: 0.875rem 1.125rem;
-    font-size: 1.05rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.95rem;
   }
 
   .form-label {
-    font-size: 0.9rem !important;
+    font-size: 0.85rem !important;
   }
 }
 </style>

@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref } from "vue";
 
 const props = defineProps({
   isVisible: {
@@ -55,17 +55,7 @@ const close = () => {
   emit("close");
 };
 
-// Auto close after 10 seconds
-watch(
-  () => props.isVisible,
-  (newVal) => {
-    if (newVal) {
-      setTimeout(() => {
-        close();
-      }, 10000);
-    }
-  }
-);
+// Bỏ auto close
 </script>
 
 <style scoped>
@@ -81,6 +71,9 @@ watch(
   justify-content: center;
   z-index: 2000;
   padding: 20px;
+
+  /* Thêm animation cho overlay */
+  animation: fadeIn 0.3s ease-out;
 }
 
 .notification-content {
@@ -91,17 +84,30 @@ watch(
   max-width: 350px;
   text-align: center;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-  animation: slideIn 0.3s ease-out;
+
+  /* Thêm animation slide up */
+  animation: slideUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-@keyframes slideIn {
+/* Keyframes cho fade in overlay */
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(-20px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+  }
+}
+
+/* Keyframes cho slide up content */
+@keyframes slideUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
@@ -109,7 +115,7 @@ watch(
   margin: 0 auto 24px;
   width: 60px;
   height: 60px;
-  animation: successPop 0.6s ease-out 0.2s both;
+  animation: successPop 0.6s ease-out 0.3s both; /* Delay để chờ slide up xong */
 }
 
 @keyframes successPop {
