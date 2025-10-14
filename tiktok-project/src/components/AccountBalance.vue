@@ -3,7 +3,7 @@
     <div class="row justify-content-center">
       <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5 mx-0 px-0 py-1">
         <div
-          class="card shadow-sm border-0 rounded-0 bg-light bg-opacity-75 hover-lift "
+          class="card shadow-sm border-0 rounded-0 bg-light bg-opacity-75 hover-lift"
         >
           <div class="card-body d-flex align-items-center p-3 p-sm-4">
             <!-- TikTok Icon -->
@@ -19,8 +19,17 @@
 
             <!-- Balance Info -->
             <div class="flex-grow-1">
-              <div class="text-muted small mb-1">{{ label }}</div>
+              <div class="d-flex align-items-center text-muted small mb-1">
+                {{ label }}
+              </div>
               <div class="fw-bold text-dark balance-amount">
+                <img
+                  src="../img/coin-tiktok.png"
+                  alt="TikTok Coin"
+                  width="24"
+                  height="24"
+                  class="me-2 coin-icon"
+                />
                 {{ formatNumber(balance) }}
               </div>
             </div>
@@ -91,14 +100,6 @@ const formatNumber = (num) => {
 
 .tiktok-icon {
   transition: transform 0.3s ease;
-}
-
-.tiktok-icon:hover {
-  transform: scale(1.05);
-}
-
-.balance-amount {
-  font-size: 1.25rem;
   color: #333 !important;
 }
 
@@ -188,5 +189,42 @@ const formatNumber = (num) => {
 
 .border-tiktok {
   border-color: rgba(255, 0, 80, 0.2) !important;
+}
+
+/* Coin Icon Enhancements */
+.coin-icon {
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: brightness(1.2) saturate(1.4) hue-rotate(15deg) contrast(1.1);
+}
+
+
+/* Responsive coin icon sizes */
+@media (max-width: 575.98px) {
+  .coin-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .coin-icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .coin-icon {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .coin-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
 }
 </style>

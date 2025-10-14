@@ -1,6 +1,7 @@
 <template>
   <div class="">
     <div class="mx-3">
+        <img src="../img/" alt="">
       <label for="account-id" class="form-label text-muted fw-semibold small">{{
         label
       }}</label>
@@ -78,7 +79,7 @@ const pasteFromClipboard = async () => {
   color: #333333;
 }
 .form-control:focus {
-  background-color: #cecccc !important;
+  background-color: rgba(249, 68, 104, 0.07) !important;
 
 }
 

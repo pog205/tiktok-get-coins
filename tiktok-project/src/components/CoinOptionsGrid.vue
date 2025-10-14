@@ -131,7 +131,7 @@ const handleRecharge = () => {
   font-size: 18px;
   font-weight: 600;
   color: #333;
-  margin: 0 0 8px 0;
+  margin: 10px 0 8px 0;
 }
 
 .promo-text {
