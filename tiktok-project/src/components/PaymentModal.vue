@@ -7,10 +7,13 @@
       <div class="modal-body">
         <!-- Loading State -->
         <div v-if="isProcessing" class="processing-section">
-          <div class="tiktok-loader-exact">
-  <div class="dot-exact red-exact"></div>
-  <div class="dot-exact blue-exact"></div>
-</div>
+          <div class="tiktok-loader-container">
+            <!-- TikTok Authentic Loading Animation -->
+            <div class="tiktok-loader">
+              <div class="circle circle-red"></div>
+              <div class="circle circle-cyan"></div>
+            </div>
+          </div>
           <h4 class="processing-title">Processing your payment</h4>
           <p class="processing-subtitle">This could take few seconds</p>
           <div class="timer">{{ formatTime(timer) }}</div>
@@ -270,53 +273,64 @@ onUnmounted(() => {
   font-family: "Courier New", monospace;
 }
 
-/* TikTok Loader - Alternative */
-.tiktok-loader-exact {
+/* TikTok Loader - Authentic 2 Circles Animation */
+.tiktok-loader-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 20px;
+  height: 60px;
+}
+
+.tiktok-loader {
   position: relative;
   width: 50px;
   height: 50px;
-  margin: 0 auto 20px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 50%;
+  margin: 0 auto;
 }
 
-/* Các chấm tròn */
-.dot-exact {
+.circle {
   position: absolute;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  opacity: 0.8;
-  animation: move 1.2s infinite ease-in-out;
+  animation: tiktok-move 1.2s infinite ease-in-out;
+  mix-blend-mode: multiply;
 }
 
-/* Định nghĩa màu sắc */
-.red-exact {
-  background-color: #FE2C55; /* Đỏ/Hồng */
+.circle-red {
+  background-color: #FE2C55; /* TikTok red */
+  animation-delay: -0.6s;
+  box-shadow: 0 0 15px rgba(254, 44, 85, 0.4);
 }
 
-.blue-exact {
-  background-color: #25F4EE; /* Xanh Lam/Xanh Lục */
-  /* Thiết lập vị trí ban đầu lệch một chút */
-  transform: translateX(10px);
+.circle-cyan {
+  background-color: #25F4EE; /* TikTok cyan */
+  animation-delay: 0s;
+  box-shadow: 0 0 15px rgba(37, 244, 238, 0.4);
 }
 
-/* Keyframes cho chuyển động */
-@keyframes move {
+@keyframes tiktok-move {
   0% {
-    transform: translateX(0) rotate(0deg);
+    transform: translateX(0) scale(1);
+    opacity: 1;
   }
   25% {
-    transform: translateX(-10px) rotate(90deg); /* Lệch trái */
+    transform: translateX(-15px) scale(0.8);
+    opacity: 0.8;
   }
   50% {
-    transform: translateX(0) rotate(180deg); /* Quay về trung tâm */
+    transform: translateX(0) scale(1);
+    opacity: 1;
   }
   75% {
-    transform: translateX(10px) rotate(270deg); /* Lệch phải */
+    transform: translateX(15px) scale(0.8);
+    opacity: 0.8;
   }
   100% {
-    transform: translateX(0) rotate(360deg);
+    transform: translateX(0) scale(1);
+    opacity: 1;
   }
 }
 .order-item {
