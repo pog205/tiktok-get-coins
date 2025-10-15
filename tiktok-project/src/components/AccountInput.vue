@@ -72,12 +72,15 @@ const pasteFromClipboard = async () => {
   font-size: 0.95rem;
   border-radius: 0.5rem;
   transition: all 0.3s ease;
-  background-color: rgba(254, 44, 85, 0.07);
-
+  background-color: #e9ecef;
   color: #333333;
+  border: 1px solid #dee2e6;
 }
 .form-control:focus {
-  background-color: rgba(249, 68, 104, 0.07) !important;
+  background-color: #e9ecef !important;
+  border-color: #dee2e6 !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 .invalid-feedback {
